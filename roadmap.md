@@ -1,3 +1,9 @@
+# Aura — e-mails avec pièces jointes
+
+- [x] Préciser dans la notice existante comment retrouver un fichier par titre ou exporter un document SkyDoc avant de le joindre.
+- [x] Retourner le nombre de pièces jointes de l’envoi accepté, sans nouveau service ni SQL.
+- [x] Compilation OK ; 33 tests locaux passants avec envoi simulé, dont le nombre de pièces jointes et le refus d’envoi. Aucun e-mail réel envoyé pendant la vérification ; le parcours complet avec Aura reste à vérifier par le propriétaire.
+
 # Sky Cloud — ouverture mobile
 
 - [x] Corriger uniquement l’ouverture mobile des fichiers non chiffrés avec un lien sécurisé temporaire, sans SQL.

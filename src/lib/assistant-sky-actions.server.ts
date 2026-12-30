@@ -129,7 +129,7 @@ export const skyActions: Record<string, Record<string, Action>> = {
   sendy: {
     envoyer_email_sendy: {
       description:
-        "Envoyer réellement un e-mail depuis l'adresse Sendy de l'utilisateur. to (virgules si plusieurs), subject, text, cc facultatif.",
+        "Envoyer réellement un e-mail depuis l'adresse Sendy de l'utilisateur. to (virgules si plusieurs), subject, text, cc facultatif. Pièces jointes : skycloud_file_ids = tableau des identifiants des fichiers Sky Cloud à joindre (maximum 5 fichiers, 20 Mo au total). Si l'utilisateur donne un titre, retrouver le fichier avec skycloud.chercher_fichiers ; si le document est uniquement dans SkyDoc, utiliser skydoc.exporter_pdf_vers_skycloud puis joindre le file_id retourné. Ne pas envoyer sans la pièce jointe demandée : si elle est introuvable ou ambiguë, demander une précision. Le retour pieces_jointes_envoyees indique le nombre de fichiers joints à l'envoi accepté ; le vérifier avant de confirmer à l'utilisateur.",
       input: z
         .object({
           to: txt("Destinataire(s), adresses e-mail séparées par des virgules", 1000),
@@ -146,7 +146,7 @@ export const skyActions: Record<string, Record<string, Action>> = {
         const attachments = skycloud_file_ids ? await cloudMailAttachments({ db, userId }, skycloud_file_ids) : undefined;
         const r = await sendSendyMail(db, userId, { ...mail, ...(attachments ? { attachments } : {}) });
         if (!r.ok) return { error: r.error, open: "/sendy" };
-        return ok({ envoye: true, to: i.to }, "/sendy");
+        return ok({ envoye: true, to: i.to, pieces_jointes_envoyees: attachments?.length ?? 0 }, "/sendy");
       },
     },
     lister_emails: {

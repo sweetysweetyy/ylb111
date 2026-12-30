@@ -170,14 +170,18 @@ describe("Clients, propriétaire et Sendy", () => {
   });
   it("keeps Sendy's existing arguments unchanged when attachments are absent", async () => {
     const f = fixture(), mail = { to: "client@example.com", subject: "Bonjour", text: "Texte" };
-    await skyActions['sendy']!['envoyer_email_sendy']!.run(f.ctx, mail); expect(mocks.mail).toHaveBeenCalledWith(f.ctx.db, userId, mail); expect(f.download).not.toHaveBeenCalled();
+    expect(await skyActions['sendy']!['envoyer_email_sendy']!.run(f.ctx, mail)).toMatchObject({ envoye: true, pieces_jointes_envoyees: 0 }); expect(mocks.mail).toHaveBeenCalledWith(f.ctx.db, userId, mail); expect(f.download).not.toHaveBeenCalled();
   });
   it("passes original bytes as base64 attachments and deduplicates file ids", async () => {
-    const f = fixture(); await skyActions['sendy']!['envoyer_email_sendy']!.run(f.ctx, { to: "client@example.com", subject: "Contrat", text: "Texte", skycloud_file_ids: [fileId, fileId] });
+    const f = fixture(); expect(await skyActions['sendy']!['envoyer_email_sendy']!.run(f.ctx, { to: "client@example.com", subject: "Contrat", text: "Texte", skycloud_file_ids: [fileId, fileId] })).toMatchObject({ envoye: true, pieces_jointes_envoyees: 1 });
     expect(mocks.mail).toHaveBeenCalledWith(f.ctx.db, userId, expect.objectContaining({ attachments: [{ filename: "Contrat.pdf", contentType: "application/pdf", base64: btoa("%PDF") }] })); expect(f.download).toHaveBeenCalledTimes(1);
   });
   it("does not send a message if an attachment is inaccessible", async () => {
     const f = fixture({ skycloud_files: [] }); await expect(skyActions['sendy']!['envoyer_email_sendy']!.run(f.ctx, { to: "client@example.com", subject: "Contrat", text: "Texte", skycloud_file_ids: [fileId] })).rejects.toThrow(); expect(mocks.mail).not.toHaveBeenCalled();
+  });
+  it("does not confirm an attachment count when the provider rejects the mail", async () => {
+    const f = fixture(); mocks.mail.mockResolvedValue({ ok: false, error: "Envoi refusé" });
+    expect(await skyActions['sendy']!['envoyer_email_sendy']!.run(f.ctx, { to: "client@example.com", subject: "Contrat", text: "Texte", skycloud_file_ids: [fileId] })).toEqual({ error: "Envoi refusé", open: "/sendy" });
   });
   it("enforces a maximum of five file ids at validation", () => {
     expect(skyActions['sendy']!['envoyer_email_sendy']!.input.safeParse({ to: "a@b.fr", subject: "S", text: "T", skycloud_file_ids: Array(6).fill(fileId) }).success).toBe(false);
