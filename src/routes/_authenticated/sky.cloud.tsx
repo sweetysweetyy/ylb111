@@ -488,6 +488,21 @@ function Dashboard() {
     return null;
   }
   async function openFile(f: FileRow, download = false) {
+    // Direct HTTPS navigation lets the mobile browser use its native file viewer.
+    // Keep desktop opening, downloads and local decryption unchanged.
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (mobile && !download && !f.encrypted) {
+      const { data, error } = await supabase.storage
+        .from("skycloud-files")
+        .createSignedUrl(f.storage_path, 3600);
+      if (error || !data?.signedUrl) {
+        toast.error("Ouverture du fichier impossible. Réessayez.");
+        return;
+      }
+      window.location.assign(data.signedUrl);
+      return;
+    }
     if (f.encrypted) {
       if (!(await requireKey())) return;
       const { data, error } = await supabase.storage

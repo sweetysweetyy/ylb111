@@ -1,3 +1,8 @@
+# Sky Cloud — ouverture mobile
+
+- [x] Corriger uniquement l’ouverture mobile des fichiers non chiffrés avec un lien sécurisé temporaire, sans SQL.
+- [x] Compilation OK ; cinq simulations navigateur du gestionnaire d’ouverture passent : navigation mobile, erreur de lien, ordinateur, téléchargement, déchiffrement. Aucun test avec les fichiers réels du compte (session Supabase externe indisponible) ; validation sur téléphone réel à effectuer par le propriétaire.
+
 # Import ylb106
 
 - [x] Inspecter le dépôt public et identifier la révision 77b0fa8.
