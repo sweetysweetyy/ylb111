@@ -1,0 +1,105 @@
+{
+  "source": "https://github.com/sweetysweetyy/ylb110",
+  "sourceCommit": "bb050a20bcdddd1ae18551483689bbf49063ff70",
+  "strategy": "Import the existing TanStack Start application unchanged. Preserve the user's external Supabase and existing Lovable AI Gateway integration. Add no libraries and do not redesign or test application features.",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "GitHub repository with TanStack Start application, routes, styles and assets",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": "Source imported unchanged, excluding Git metadata and the local .env file."
+    },
+    {
+      "capability": "schema",
+      "source": "Existing external Supabase project and four SQL files under supabase/manual",
+      "outcome": "preserve_external",
+      "status": "pending_user_connection",
+      "next_action": "The user will connect their Supabase through this project's connectors after import. Do not enable Lovable Cloud."
+    },
+    {
+      "capability": "records",
+      "source": "Records remain in the user's external Supabase; no export supplied",
+      "outcome": "preserve_external",
+      "status": "pending_user_connection",
+      "next_action": "No data import requested."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "Existing Supabase Auth integration",
+      "outcome": "preserve_external",
+      "status": "pending_user_connection",
+      "next_action": "Keep source authentication unchanged; the user will connect Supabase after import."
+    },
+    {
+      "capability": "authorization",
+      "source": "Existing route guards, server middleware and Supabase access checks",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": "Import existing access boundaries unchanged."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Existing Supabase storage integrations; no uploaded file export supplied",
+      "outcome": "preserve_external",
+      "status": "pending_user_connection",
+      "next_action": "Existing files remain in the user's Supabase storage."
+    },
+    {
+      "capability": "external_providers",
+      "source": "Supabase, Lovable AI Gateway and provider integrations in source call sites",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": "Provider code is unchanged and LOVABLE_API_KEY is configured and registered. The user will connect Supabase after import."
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "Server routes under src/routes/api and src/routes/api/public",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": "Import all endpoint handlers unchanged."
+    },
+    {
+      "capability": "callbacks",
+      "source": "Existing Google and provider callback routes",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": "Import callbacks unchanged; redirect URL configuration remains with the user."
+    },
+    {
+      "capability": "webhooks",
+      "source": "Existing Mailgun, Skyflow and provider webhook routes",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": "Import webhook handlers and existing verification logic unchanged."
+    },
+    {
+      "capability": "schedules",
+      "source": "Existing tick, step and cron-target server routes",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": "Import schedule targets unchanged; enable no schedules."
+    },
+    {
+      "capability": "secrets",
+      "source": "Environment variable names; local .env excluded without being read",
+      "outcome": "preserve_configuration",
+      "status": "pending_user_configuration",
+      "next_action": "LOVABLE_API_KEY is configured and registered. The user will connect Supabase and configure any other provider values through project connectors and Secrets."
+    },
+    {
+      "capability": "cutover",
+      "source": "New Lovable project running the imported repository",
+      "outcome": "preserve_external_services",
+      "status": "running",
+      "next_action": "Locked dependencies are installed and the supervised development server is running on port 8080. The user will finish Supabase connector setup afterwards."
+    },
+    {
+      "capability": "verification",
+      "source": "User explicitly requested no application testing",
+      "outcome": "startup_only",
+      "status": "startup_verified",
+      "next_action": "Build is OK and the development server is serving on port 8080; the root request returned HTTP 307. No application feature tests were run, at the user request."
+    }
+  ]
+}
